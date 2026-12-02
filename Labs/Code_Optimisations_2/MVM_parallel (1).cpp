@@ -78,7 +78,7 @@ int main() {
 
 	for (it = 0; it < TIMES; it++)
 		//MVM_serial(y,a,x); //execute the main routine
-		MVM_parallel_ver7(y, a, x); //execute the main routine
+		MVM_parallel_ver4(y, a, x); //execute the main routine
 
 	auto finish = std::chrono::high_resolution_clock::now();
 	//end_1 = clock(); //end the timer - ignore this for now
@@ -214,7 +214,7 @@ void MVM_parallel_ver4(float *y, float *a, float *x) {
 
 	omp_set_num_threads(NUM_THREADS);
 
-#pragma omp parallel for shared(y,a,x) private(i,j) schedule(static)
+#pragma omp parallel for shared(y,a,x) private(i,j,tmp) schedule(static)
 	for (i = 0; i < N; i++) {
 		tmp = y[i];
 #pragma omp simd aligned(y,x,a:64) reduction(+:tmp)
