@@ -1,3 +1,9 @@
+/*-------Anamaria Carla Grigoroiu-------
+* --------University of Plymouth----------------
+* --------CUDA LAB 1----------------
+* --------COMP3001, PARRALLEL PROGRAMMING----------------
+*/
+
 #include <stdio.h>
 #include <cuda.h>
 #include <cuda_runtime.h>
@@ -12,8 +18,11 @@ __global__ void hello() //global specifies that this routine will run on the GPU
 
 int main()
 {
-    hello << <2, 1024 >> > (); //2 blocks of threads, 12 thread per block - 24 threads in total
+    dim3 blocks(2, 1, 1);//grid size and dimension, blocks 
+    dim3 threads(6 ,1,1);//grid size and dimension, threads
 
+	hello<< < blocks, threads >> > (); //launch the kernel function on the GPU with the specified number of blocks and threads
+    
     cudaError_t error = cudaGetLastError(); //get the status of the last cuda function that was called
     if (error != cudaSuccess) //if the hello() function did not run appropriately 
         printf("\nError %s\n", cudaGetErrorString(error)); //use this function to show the description of the error
